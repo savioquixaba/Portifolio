@@ -206,7 +206,14 @@ export const SERVICES = [
 
 export const EXPERIENCES = [
   {
-    period: "2025 — atual",
+    period: "2026 — atual",
+    role: "Assistente de TI",
+    company: "TradsCorretora",
+    description:
+      "Atuação em infraestrutura, suporte técnico e sustentação de sistemas e rotinas operacionais de TI na empresa.",
+  },
+  {
+    period: "2025 — 2026",
     role: "Agente de Suporte ao Cliente",
     company: "Vsoft",
     description:

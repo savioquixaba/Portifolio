@@ -1,75 +1,173 @@
+import { ArrowUpRight, FolderGit2, Globe, ImageIcon, Lock } from "lucide-react";
+import { CASE_STUDIES, OTHER_GITHUB_PROJECTS } from "../data/portfolioData";
+import { useReveal } from "../hooks/useReveal";
+import { GitHubIcon } from "./SocialIcons";
 import styles from "./Projects.module.css";
 
 function Projects() {
-  const projects = [
-    {
-      title: "Bíblia Diária",
-      description: "Projeto cristão, feito com carinho para evangelizar e espalhar a palavra de Deus! Site estático que exibe um versículo diferente por dia, com histórico dos últimos 3 dias, busca por assunto e exportação para Instagram Story (PNG 1080×1920).",
-      tags: ["HTML", "CSS", "JavaScript", "Canvas API"],
-      demo: "https://versiculodiario-pi.vercel.app/#versiculo",
-      image: "/bibliadiaria.svg",
-    },
-    {
-      title: "ConsultaRapida",
-      description: "Sistema agregador de consultas a APIs externas. Automatiza chamadas a múltiplos endpoints com autenticação Basic Auth e retorna resposta consolidada com apenas os campos relevantes.",
-      tags: ["Java", "Spring Boot", "React", "TypeScript", "Tailwind CSS", "OpenFeign"],
-      repo: "https://github.com/savioquixaba/ConsultaRapida",
-      image: "/consultarapida.png",
-    },
-    {
-      title: "Gymsys Backend",
-      description: "Sistema de gestão para academias com cadastro de alunos, treinos e matrículas. API RESTful com autenticação e banco relacional.",
-      tags: ["Java", "Spring Boot", "PostgreSQL", "Docker"],
-      repo: "https://github.com/savioquixaba/Gymsys-backend",
-      demo: "https://www.linkedin.com/feed/update/urn:li:activity:7449916773719556096/",
-      image: "https://media.licdn.com/dms/image/v2/D4E1FAQF79C5U0TaHlw/feedshare-document-cover-images_480/B4EZ2NrnvUHQBA-/0/1776198516587?e=2147483647&v=beta&t=k0ZhseD_J60ZRFIDRXe8I30OIaSpThpBwndVcIw8E_I",
-    },
-    {
-      title: "Desafio Itaú Backend",
-      description: "API RESTful desenvolvida como desafio técnico, aplicando boas práticas de arquitetura e design de software com foco em performance e manutenibilidade.",
-      tags: ["Java", "Spring Boot", "API REST"],
-      repo: "https://github.com/savioquixaba/Desafio-itau-backend",
-      image: "/itau.png",
-    },
-    {
-      title: "Sistema de Vendas",
-      description: "Sistema CRUD de vendas em C# com Windows Forms e PostgreSQL. Cadastro, listagem, atualização e exclusão de vendas com interface gráfica.",
-      tags: ["C#", ".NET", "PostgreSQL", "WinForms"],
-      repo: "https://github.com/savioquixaba/Sistema-de-Vendas",
-      image: "/vendas.jpg",
-    },
-    {
-      title: "Cadastro de Ninjas",
-      description: "API RESTful para cadastro de ninjas e missões com relacionamento ManyToOne/OneToMany. CRUD completo com Spring Data JPA e Flyway.",
-      tags: ["Java", "Spring Boot", "H2", "Flyway", "JPA"],
-      repo: "https://github.com/savioquixaba/Cadastro_De_Ninjas",
-      image: "/ninja.webp",
-    },
-  ];
+  const { ref, isVisible } = useReveal();
 
   return (
-    <section id="projects" className={styles.section}>
-      <div className={styles.content}>
-        <h2 className={styles.title}>Projetos</h2>
-        <div className={styles.grid}>
-          {projects.map((project, index) => (
-            <div key={index} className={styles.card}>
-              <img className={styles.cardImage} src={project.image || "https://via.placeholder.com/400x200"} alt={project.title} />
-              <div className={styles.cardBody}>
-                <h3 className={styles.cardTitle}>{project.title}</h3>
-                <p className={styles.cardDescription}>{project.description}</p>
-                <div className={styles.tags}>
-                  {project.tags.map((tag, i) => (
-                    <span key={i} className={styles.tag}>{tag}</span>
-                  ))}
+    <section
+      id="projects"
+      ref={ref}
+      className={`section-block reveal`}
+      data-visible={isVisible}
+    >
+      <div className="container">
+        <div className={styles.header}>
+          <span className="section-eyebrow">Estudos de Caso</span>
+          <h2 className="section-heading">
+            Projetos pensados para resolver gargalos reais
+          </h2>
+          <p className="section-lead">
+            Cada entrega parte de um problema operacional concreto, passa por escolhas
+            técnicas conscientes e termina com impacto mensurável para quem usa.
+          </p>
+        </div>
+
+        <div className={styles.caseList}>
+          {CASE_STUDIES.map((project) => (
+            <article key={project.id} className={styles.caseCard}>
+              <div className={styles.mediaColumn}>
+                {project.image ? (
+                  <div className={styles.imageFrame}>
+                    <img
+                      src={project.image}
+                      alt={`Prévia do projeto ${project.title}`}
+                      loading="lazy"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={styles.placeholderFrame}
+                    data-tone={project.statusTone}
+                  >
+                    <div className={styles.placeholderGrid} aria-hidden="true" />
+                    <div className={styles.placeholderContent}>
+                      <span className={styles.placeholderIcon}>
+                        {project.statusTone === "emerald" ? (
+                          <Lock size={20} />
+                        ) : (
+                          <ImageIcon size={20} />
+                        )}
+                      </span>
+                      <strong className={styles.placeholderTitle}>
+                        {project.placeholderTitle}
+                      </strong>
+                      <p className={styles.placeholderHint}>
+                        {project.placeholderHint}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className={styles.contentColumn}>
+                <div className={styles.metaRow}>
+                  <span className={styles.badge}>{project.badge}</span>
+                  <span
+                    className={styles.statusTag}
+                    data-tone={project.statusTone}
+                  >
+                    {project.status}
+                  </span>
                 </div>
-                <div className={styles.links}>
-                  {project.repo && <a href={project.repo} target="_blank" rel="noopener noreferrer">Código</a>}
-                  {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer">Demo</a>}
+
+                <h3 className={styles.projectTitle}>{project.title}</h3>
+                <p className={styles.projectSummary}>{project.summary}</p>
+
+                <dl className={styles.caseGrid}>
+                  <div className={styles.caseStep}>
+                    <dt>Problema</dt>
+                    <dd>{project.problem}</dd>
+                  </div>
+                  <div className={styles.caseStep}>
+                    <dt>Processo & Decisões</dt>
+                    <dd>{project.process}</dd>
+                  </div>
+                  <div className={styles.caseStep}>
+                    <dt>Resultado / Impacto</dt>
+                    <dd>{project.result}</dd>
+                  </div>
+                </dl>
+
+                <div className={styles.footerRow}>
+                  <div className={styles.stackTags}>
+                    {project.stack.map((tech) => (
+                      <span key={tech} className={styles.techTag}>
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className={styles.links}>
+                    {project.repo && (
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.linkButton}
+                      >
+                        <GitHubIcon size={15} />
+                        <span>Código</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${styles.linkButton} ${styles.linkButtonPrimary}`}
+                      >
+                        <Globe size={15} aria-hidden="true" />
+                        <span>Acessar Demo</span>
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
+        </div>
+
+        <div className={styles.moreBlock}>
+          <div className={styles.moreHeader}>
+            <div className={styles.moreTitleGroup}>
+              <FolderGit2 size={18} aria-hidden="true" />
+              <h3>Mais no GitHub</h3>
+            </div>
+            <a
+              href="https://github.com/savioquixaba?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.moreAllLink}
+            >
+              <span>Explorar +30 repositórios</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className={styles.moreGrid}>
+            {OTHER_GITHUB_PROJECTS.map((item) => (
+              <a
+                key={item.title}
+                href={item.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.moreCard}
+              >
+                <div className={styles.moreCardTop}>
+                  <span className={styles.moreTag}>{item.tag}</span>
+                  <ArrowUpRight size={16} className={styles.moreArrow} aria-hidden="true" />
+                </div>
+                <h4 className={styles.moreCardTitle}>{item.title}</h4>
+                <p className={styles.moreCardDesc}>{item.description}</p>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
